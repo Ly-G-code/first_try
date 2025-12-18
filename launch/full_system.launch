@@ -1,0 +1,19 @@
+<launch>
+    <!-- 加载全局参数（从本地YAML导入到rospy参数服务器） -->
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/system/params.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/hardware/in_time_hand.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/hardware/rm65_arm.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/hardware/imu.yaml" />
+
+    <!-- 启动传感器节点 -->
+    <node name="sensor_node" pkg="multi_modal_grasping" type="run_sensors" output="screen" />
+
+    <!-- 启动IMU处理节点 -->
+    <node name="imu_processing_node" pkg="multi_modal_grasping" type="run_imu_processing" output="screen" />
+
+    <!-- 启动控制节点 -->
+    <node name="control_node" pkg="multi_modal_grasping" type="run_control" output="screen" />
+
+    <!-- 启动数据录制节点 -->
+    <node name="data_recording_node" pkg="multi_modal_grasping" type="run_data_recording" output="screen" />
+</launch>

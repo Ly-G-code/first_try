@@ -1,0 +1,4 @@
+<launch>
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/system/params.yaml" />
+    <node name="data_recorder_node" pkg="multi_modal_grasping" type="data_recorder_node" output="screen" />
+</launch>

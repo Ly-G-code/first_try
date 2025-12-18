@@ -1,0 +1,63 @@
+# ROS Python3依赖（需提前配置ROS环境）
+rospy>=1.15.0
+sensor_msgs>=1.13.0
+geometry_msgs>=1.13.0
+cv_bridge>=1.13.0
+pcl_ros>=1.13.0
+
+# 硬件驱动
+pyrealsense2>=2.54.1
+# sipeed_a075_sdk>=1.0.0  # 替换为实际SDK
+# in_time_hand_sdk>=1.0.0 # 替换为实际SDK
+# rm65_arm_sdk>=1.0.0     # 替换为实际SDK
+
+# 数据处理
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+pyyaml>=6.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+
+# 数据存储/转换
+mcap-ros1>=0.7.0
+lerobot>=0.2.1
+
+# 深度学习
+torch>=2.0.0
+torchvision>=0.15.0
+
+# 测试/工具
+pytest>=7.3.0
+flake8>=6.0.0
+
+# 硬件驱动
+pyrealsense2>=2.54.1  # D435相机
+pyserial>=3.5         # 串口通信（灵巧手）
+bluetooth>=0.1.1      # 蓝牙通信（IMU手套）
+# sipeed_a075_sdk>=1.0.0  # 替换为Sipeed实际SDK
+# rm65_arm_sdk>=1.0.0     # 替换为RM65实际SDK
+
+# 数据处理
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+pyyaml>=6.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+open3d>=0.18.0        # 点云处理
+seaborn>=0.12.0       # 可视化
+
+# 数据存储/转换
+mcap>=1.2.0           # MCAP数据存储
+lerobot>=0.2.1        # 数据集格式
+
+# 深度学习
+torch>=2.0.0
+torchvision>=0.15.0
+
+# 日志/工具
+loguru>=0.7.0         # 日志管理
+click>=8.1.0          # 命令行参数
+tqdm>=4.65.0          # 进度条
+pytest>=7.3.0         # 测试

@@ -1,0 +1,6 @@
+<launch>
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/system/params.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/hardware/in_time_hand.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/hardware/rm65_arm.yaml" />
+    <node name="control_node" pkg="multi_modal_grasping" type="control_node" output="screen" />
+</launch>

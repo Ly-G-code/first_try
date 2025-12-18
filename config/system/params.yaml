@@ -1,0 +1,53 @@
+# 传感器发布频率
+publish_rate:
+  sipeed: 10  # Hz
+  d435: 10    # Hz
+  in_time_hand: 50  # Hz
+  rm65_arm: 30      # Hz
+  imu: 50           # Hz
+
+# 话题名称（统一命名空间）
+topics:
+  prefix: "/multi_modal/"
+  sipeed:
+    rgb: "${prefix}sipeed/rgb/image_raw"
+    depth: "${prefix}sipeed/depth/image_raw"
+    point_cloud: "${prefix}sipeed/point_cloud2"
+  d435:
+    rgb: "${prefix}d435/{id}/rgb/image_raw"
+    depth: "${prefix}d435/{id}/depth/image_raw"
+    point_cloud: "${prefix}d435/{id}/point_cloud2"
+  in_time_hand:
+    sensor_data: "${prefix}in_time_hand/sensor_data"
+    joint_states: "${prefix}in_time_hand/joint_states"
+  rm65_arm:
+    end_effector_pose: "${prefix}rm65/end_effector/pose"
+    joint_states: "${prefix}rm65/joint_states"
+  imu:
+    raw: "${prefix}imu/raw"
+    forwarded: "${prefix}imu/forwarded"
+    hand_control: "${prefix}imu/processed/hand_control"
+  control:
+    manual: "${prefix}control/manual"
+    auto: "${prefix}control/auto"
+
+# 数据存储
+data:
+  save_path: "~/.ros/multi_modal_data"
+  mcap_file_prefix: "grasping_data"
+
+# 控制参数
+control:
+  mode: "auto"  # auto/manual
+  torque_limit: 5.0  # N·m
+  joint_limit: [-3.14, 3.14]  # rad
+  imu_gain: 0.1  # IMU到关节的映射增益
+
+# 模型参数
+model:
+  input_dim: 2048  # RGB+深度+IMU+关节状态拼接维度
+  output_dim: 15   # 灵巧手15关节控制指令
+  batch_size: 32
+  lr: 0.0001
+  epochs: 100
+  dataset_path: "${data.save_path}/lerobot_dataset"

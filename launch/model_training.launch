@@ -1,0 +1,5 @@
+<launch>
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/system/params.yaml" />
+    <rosparam command="load" file="$(find multi_modal_grasping)/config/model/training.yaml" />
+    <node name="model_training_node" pkg="multi_modal_grasping" type="model_training_node" output="screen" />
+</launch>
