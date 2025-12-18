@@ -1,0 +1,8 @@
+# 模型训练参数
+input_dim: 2048
+output_dim: 15
+batch_size: 32
+lr: 0.0001
+epochs: 100
+dataset_path: ~/.ros/multi_modal_data/lerobot_dataset
+train_type: imitation

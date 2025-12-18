@@ -1,0 +1,5 @@
+# 遥操数据手套IMU参数
+sampling_freq: 50
+cutoff_freq: 5
+transform_matrix: [[1,0,0],[0,1,0],[0,0,1]]
+imu_gain: 0.1

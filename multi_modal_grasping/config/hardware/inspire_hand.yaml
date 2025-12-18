@@ -1,0 +1,7 @@
+# 因时灵巧手参数
+port: /dev/ttyUSB0
+baudrate: 115200
+joint_count: 15
+torque_limit: 5.0
+joint_limit: [-3.14, 3.14]
+publish_rate: 50
